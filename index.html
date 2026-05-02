@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Packing List — Paris & London 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5F0E8;
+  --warm-white: #FDFAF5;
+  --ink: #0D1B2A;
+  --slate: #4A5568;
+  --muted: #8A8F9A;
+  --rule: #D8D0C4;
+  --gold: #B8965A;
+  --gold-light: #E8D9B8;
+  --accent-paris: #1E3D6B;
+  --accent-london: #5C3D2E;
+  --accent-disney: #7A3558;
+  --accent-shared: #2D5943;
+  --tag-bg: #EDE8DF;
+  --header-bg: #0D1B2A;
+  --dusty-rose: #C4848C;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: ‘DM Sans’, sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  padding: 0 0 80px 0;
+}
+
+/* HEADER */
+header {
+  background: var(--header-bg);
+  color: var(--cream);
+  padding: 52px 48px 44px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Art Nouveau corner ornament top-right */
+header::before {
+  content: ‘’;
+  position: absolute;
+  top: 0; right: 0;
+  width: 280px; height: 280px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(184,150,90,0.12) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Subtle gold bottom border */
+header::after {
+  content: ‘’;
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), var(--gold-light), var(--gold), transparent);
+}
+
+.header-ornament {
+  position: absolute;
+  top: 24px; right: 40px;
+  opacity: 0.18;
+  font-size: 80px;
+  line-height: 1;
+  color: var(--gold);
+  pointer-events: none;
+}
+
+.header-year {
+  position: absolute;
+  bottom: 20px; right: 48px;
+  font-family: ‘Cormorant Garamond’, serif;
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.7;
+}
+
+.header-eyebrow {
+  font-family: ‘DM Sans’, sans-serif;
+  font-weight: 400;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+  opacity: 0.85;
+}
+
+header h1 {
+  font-family: ‘Cormorant Garamond’, serif;
+  font-size: clamp(32px, 5.5vw, 52px);
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 8px;
+  letter-spacing: 0.01em;
+}
+
+header h1 em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold);
+}
+
+.header-divider {
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  margin: 18px 0 14px;
+  opacity: 0.6;
+}
+
+.header-meta {
+  font-size: 12px;
+  color: rgba(245,240,232,0.55);
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+.header-meta span { display: flex; align-items: center; gap: 6px; }
+
+/* LUGGAGE LEGEND */
+.legend {
+  background: var(--warm-white);
+  border-bottom: 1px solid var(--rule);
+  padding: 18px 48px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.legend-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 6px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  padding: 4px 11px;
+  border-radius: 20px;
+  background: var(--tag-bg);
+  color: var(--slate);
+}
+.badge.backpack { background: #E4ECF5; color: var(--accent-paris); }
+.badge.small-carry { background: #EFE8E3; color: var(--accent-london); }
+.badge.checked { background: #E6EFE9; color: var(--accent-shared); }
+
+/* PROGRESS BAR */
+.progress-bar-container {
+  background: var(--warm-white);
+  padding: 14px 48px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 16px rgba(13,27,42,0.06);
+}
+.progress-track {
+  flex: 1;
+  height: 3px;
+  background: var(--rule);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-paris), var(--gold));
+  border-radius: 2px;
+  transition: width 0.5s ease;
+  width: 0%;
+}
+.progress-text {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  min-width: 90px;
+  text-align: right;
+  font-weight: 300;
+}
+.progress-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+/* TABS */
+.tabs-wrapper {
+  padding: 28px 48px 0;
+  background: var(--warm-white);
+  border-bottom: 1px solid var(--rule);
+}
+.tabs {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tab {
+  padding: 12px 22px 14px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  cursor: pointer;
+  border: none;
+  background: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+  transition: color 0.2s, border-color 0.2s;
+  font-family: ‘DM Sans’, sans-serif;
+}
+.tab:hover { color: var(--ink); }
+.tab.active {
+  color: var(--accent-paris);
+  border-bottom-color: var(--gold);
+}
+.tab-icon { margin-right: 6px; }
+
+/* PACKING PERSON PANEL */
+.panel { display: none; padding: 36px 48px; }
+.panel.active { display: block; }
+
+.person-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 36px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--rule);
+  position: relative;
+}
+.person-intro::after {
+  content: ‘’;
+  position: absolute;
+  bottom: -1px; left: 0;
+  width: 60px; height: 1px;
+  background: var(--gold);
+  opacity: 0.5;
+}
+.person-avatar {
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+  border: 1px solid var(--rule);
+}
+.person-details h2 {
+  font-family: ‘Cormorant Garamond’, serif;
+  font-size: 26px;
+  font-weight: 300;
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+.person-details p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* SECTION */
+.section {
+  margin-bottom: 40px;
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: ‘Cormorant Garamond’, serif;
+  font-size: 17px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--accent-paris);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.section-rule { flex: 1; height: 1px; background: var(--rule); }
+.section-count {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+/* ITEMS */
+.items-grid {
+  display: grid;
+  gap: 1px;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+  user-select: none;
+}
+.item:hover { background: rgba(13,27,42,0.03); }
+.item.checked-off { opacity: 0.38; }
+.item.checked-off .item-name { text-decoration: line-through; }
+
+.item-checkbox {
+  width: 17px; height: 17px;
+  border-radius: 3px;
+  border: 1.5px solid var(--rule);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s, border-color 0.15s;
+  color: white;
+  font-size: 10px;
+}
+.item.checked-off .item-checkbox {
+  background: var(--accent-paris);
+  border-color: var(--accent-paris);
+}
+
+.item-name {
+  flex: 1;
+  font-size: 13.5px;
+  line-height: 1.4;
+  font-weight: 300;
+}
+.item-qty {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+  font-weight: 300;
+}
+.item-bag {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  padding: 2px 8px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.item-bag.bp { background: #E4ECF5; color: var(--accent-paris); }
+.item-bag.sc { background: #EFE8E3; color: var(--accent-london); }
+.item-bag.ch { background: #E6EFE9; color: var(--accent-shared); }
+
+/* NOTE CALLOUT */
+.note {
+  background: #EDE8DF;
+  border-left: 2px solid var(--gold);
+  padding: 12px 16px;
+  border-radius: 0 6px 6px 0;
+  font-size: 13px;
+  color: var(--slate);
+  line-height: 1.65;
+  margin-bottom: 18px;
+  font-weight: 300;
+}
+.note strong { color: var(--ink); font-weight: 500; }
+
+/* OPTIONAL items */
+.item.opt .item-name::after {
+  content: ' · optional';
+  font-style: italic;
+  font-size: 11px;
+  color: var(--gold);
+  margin-left: 6px;
+  opacity: 0.9;
+}
+
+/* DELETE BUTTON */
+.delete-btn {
+  opacity: 0;
+  background: none;
+  border: 1px solid transparent;
+  color: #C4484E;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0 5px;
+  border-radius: 4px;
+  transition: opacity 0.15s, background 0.15s, color 0.15s;
+  flex-shrink: 0;
+  font-family: inherit;
+}
+.item:hover .delete-btn { opacity: 0.55; }
+.item.pending-delete { background: rgba(196,72,78,0.07) !important; border-radius: 6px; }
+.item.pending-delete .delete-btn {
+  opacity: 1;
+  background: rgba(196,72,78,0.1);
+  border-color: rgba(196,72,78,0.35);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  color: #C4484E;
+}
+
+/* ADD ITEM ROW */
+.add-item-row { margin-top: 6px; }
+.add-item-btn {
+  background: none;
+  border: 1px dashed var(--rule);
+  border-radius: 6px;
+  width: 100%;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  color: var(--muted);
+  cursor: pointer;
+  text-align: left;
+  letter-spacing: 0.04em;
+  transition: all 0.15s;
+}
+.add-item-btn:hover { border-color: var(--gold); color: var(--accent-paris); }
+.add-item-form {
+  display: none;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+  background: var(--warm-white);
+  border: 1px solid var(--gold-light);
+  border-radius: 6px;
+  flex-wrap: wrap;
+}
+.add-item-input {
+  flex: 1;
+  min-width: 160px;
+  border: none;
+  outline: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px; /* must be ≥16px to prevent iOS auto-zoom on focus */
+  font-weight: 300;
+  background: transparent;
+  color: var(--ink);
+}
+.add-item-input::placeholder { color: var(--muted); }
+.add-item-bag {
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 4px 6px;
+  font-size: 11px;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--warm-white);
+  color: var(--slate);
+  cursor: pointer;
+}
+.add-item-confirm {
+  background: var(--accent-paris);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+.add-item-cancel {
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* USER-ADDED items get a subtle left accent */
+.item.user-added { border-left: 2px solid var(--gold-light); padding-left: 12px; }
+
+/* RESET BTN */
+.reset-btn {
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 7px 16px;
+  font-size: 11px;
+  font-family: ‘DM Sans’, sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.reset-btn:hover { border-color: var(--gold); color: var(--accent-paris); }
+
+/* ── TOUCH: remove tap delay & highlight ─────────────── */
+.item, .tab, .add-item-btn, .add-item-confirm, .add-item-cancel,
+.reset-btn, .delete-btn, .add-item-confirm {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── MOBILE ──────────────────────────────────────────── */
+@media (max-width: 640px) {
+
+  /* Header */
+  header { padding: 28px 20px 32px; }
+  .header-ornament { display: none; }
+  .header-year { display: none; }
+  .header-meta { gap: 10px; font-size: 11px; }
+
+  /* Legend */
+  .legend { padding: 12px 20px; gap: 8px; }
+  .legend-label { display: none; }
+  .badge { font-size: 10.5px; padding: 4px 9px; }
+
+  /* Progress bar — tighten up */
+  .progress-bar-container { padding: 11px 20px; gap: 10px; }
+  .progress-label { display: none; }
+  .progress-text { min-width: 72px; font-size: 11px; }
+  .reset-btn { padding: 6px 11px; font-size: 11px; white-space: nowrap; }
+
+  /* Tabs */
+  .tabs-wrapper { padding: 0; }
+  .tabs { padding: 0 8px; }
+  .tab { padding: 13px 14px 14px; font-size: 12px; }
+
+  /* Panels */
+  .panel { padding: 20px 16px 28px; }
+
+  /* Person intro */
+  .person-intro { flex-direction: column; gap: 12px; }
+  .person-avatar { width: 44px; height: 44px; font-size: 18px; }
+  .person-details h2 { font-size: 22px; }
+
+  /* Items — larger touch targets, hide qty to save width */
+  .item {
+    padding: 12px 10px;
+    min-height: 48px;
+    gap: 10px;
+    align-items: center;
+  }
+  .item-qty { display: none; }
+  .item-name { font-size: 13px; }
+  .item-bag { font-size: 9.5px; padding: 2px 6px; }
+  .item-checkbox { width: 20px; height: 20px; font-size: 12px; flex-shrink: 0; }
+
+  /* Delete button — always faintly visible on touch screens
+     (hover never fires on mobile, so opacity:0 would hide it forever) */
+  .delete-btn {
+    opacity: 0.28 !important;
+    font-size: 18px;
+    padding: 4px 7px;
+    min-width: 34px;
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .item.pending-delete .delete-btn { opacity: 1 !important; }
+
+  /* Add item form — stack vertically on narrow screens */
+  .add-item-btn { padding: 12px 14px; font-size: 13px; min-height: 46px; }
+  .add-item-form {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+  .add-item-input {
+    min-width: unset;
+    width: 100%;
+    font-size: 16px; /* prevents iOS zoom-in on focus */
+    padding: 4px 0 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .add-item-bag {
+    width: 100%;
+    padding: 9px 8px;
+    font-size: 13px;
+  }
+  .add-item-confirm {
+    width: 100%;
+    padding: 11px;
+    font-size: 13px;
+    text-align: center;
+    min-height: 44px;
+  }
+  .add-item-cancel {
+    width: 100%;
+    padding: 10px;
+    font-size: 13px;
+    text-align: center;
+    min-height: 44px;
+  }
+
+  /* Section titles */
+  .section-title { font-size: 16px; }
+
+  /* Notes */
+  .note { font-size: 12.5px; }
+
+  /* User-added left border tweak */
+  .item.user-added { padding-left: 8px; }
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<div class="header-ornament">🗼</div>
+<div class="header-eyebrow">Family Travel · May 20–29, 2026</div>
+<h1>Packing for <em>Paris & London</em></h1>
+<div class="header-divider"></div>
+<div class="header-meta">
+<span>✈️ 10 days</span>
+<span>🏰 Disneyland Paris</span>
+<span>🗼 Paris sightseeing</span>
+<span>🚂 Eurostar to London</span>
+<span>🌿 Kew Gardens</span>
+</div>
+<div class="header-year">MMXXVI</div>
+</header>
+
+<div class="legend">
+<span class="legend-label">Bag key</span>
+<span class="badge backpack">🎒 Personal backpack</span>
+<span class="badge small-carry">👜 Shared small carry-on</span>
+<span class="badge checked">🧳 Checked bag</span>
+</div>
+
+<div class="progress-bar-container">
+<span class="progress-label">Packed</span>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+<span class="progress-text" id="progressText">0 / 0</span>
+<button class="reset-btn" onclick="resetAll()">Reset all</button>
+</div>
+
+<div class="tabs-wrapper">
+<div class="tabs">
+<button class="tab active" onclick="switchTab('karissa', this)"><span class="tab-icon">👩</span>Karissa</button>
+<button class="tab" onclick="switchTab('husband', this)"><span class="tab-icon">👨</span>Mike</button>
+<button class="tab" onclick="switchTab('kid1', this)"><span class="tab-icon">🧒</span>Gavin</button>
+<button class="tab" onclick="switchTab('kid2', this)"><span class="tab-icon">🧒</span>Nina</button>
+<button class="tab" onclick="switchTab('shared', this)"><span class="tab-icon">👨‍👩‍👧‍👦</span>Shared Bag</button>
+</div>
+</div>
+
+<!-- KARISSA -->
+
+<div class="panel active" id="panel-karissa">
+<div class="person-intro">
+<div class="person-avatar" style="background:#E8EEF5;">👩</div>
+<div class="person-details">
+<h2>Karissa</h2>
+<p>Personal backpack + share of checked bag. All clothes are gluten-free & dairy-free diet–friendly (no special packing needed), but toiletries account for any sensitivities. Focus on versatile layers.</p>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header">
+<span class="section-title">Clothing</span>
+<div class="section-rule"></div>
+</div>
+<div class="note"><strong>Strategy:</strong> 5 bottoms, ~7 tops, mix of layers. Plan to re-wear pants/jeans 2–3× each. Pack outfits that work across park days and city sightseeing.</div>
+<div class="items-grid">
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Comfortable walking jeans or pants</span><span class="item-qty">2</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Lightweight chinos (city days)</span><span class="item-qty">1</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Athletic leggings (park days / Kew)</span><span class="item-qty">2</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">T-shirts</span><span class="item-qty">4</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Long-sleeve shirts</span><span class="item-qty">3</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Fleece zip-up or lightweight sweater</span><span class="item-qty">1</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Packable waterproof rain jacket</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Underwear</span><span class="item-qty">7</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Socks (incl. 1–2 no-show pairs)</span><span class="item-qty">7</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Bra / sports bra</span><span class="item-qty">2–3</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Lightweight scarf (warmth + style)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Sleepwear</span><span class="item-qty">2</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Travel outfit (wear on plane)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-title">Shoes</span><div class="section-rule"></div></div>
+<div class="items-grid">
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Broken-in walking/athletic shoes (primary)</span><span class="item-qty">1 pr</span><span class="item-bag bp">Wear</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Second walking pair / water-resistant option</span><span class="item-qty">1 pr</span><span class="item-bag ch">Checked</span></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-title">Personal Toiletries</span><div class="section-rule"></div></div>
+<div class="note"><strong>Note:</strong> Shared toiletries (sunscreen, first aid, kids' items) are in the shared bag. These are Karissa's individual items.</div>
+<div class="items-grid">
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Shampoo + conditioner (travel size or bar)</span><span class="item-qty">1 ea</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Face wash / skincare routine items</span><span class="item-qty">—</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Moisturizer (SPF 30+ for face)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Deodorant</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Toothbrush + toothpaste</span><span class="item-qty">1 ea</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Feminine hygiene items</span><span class="item-qty">—</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Makeup (minimal — concealer, mascara, lip)</span><span class="item-qty">—</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Any personal medications / vitamins</span><span class="item-qty">10-day</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">GF/DF snacks for travel day</span><span class="item-qty">—</span><span class="item-bag bp">Backpack</span></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-title">Accessories</span><div class="section-rule"></div></div>
+<div class="items-grid">
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Sunglasses</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Crossbody bag / park bag</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Brimmed hat or baseball cap (sun)</span><span class="item-qty">1</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Compact travel umbrella</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Reusable water bottle (collapsible)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-title">Tech</span><div class="section-rule"></div></div>
+<div class="items-grid">
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Phone + charging cable</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">EU + UK plug adapters</span><span class="item-qty">2</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Portable battery / power bank</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Earbuds / headphones</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">E-reader (loaded with mystery novels 📚)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-title">Documents & Finance</span><div class="section-rule"></div></div>
+<div class="items-grid">
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Passport</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Travel insurance info (printed + phone)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Credit/debit cards (no foreign transaction fee)</span><span class="item-qty">2</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Small amount of EUR cash</span><span class="item-qty">—</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Small amount of GBP cash</span><span class="item-qty">—</span><span class="item-bag bp">Backpack</span></div>
+</div>
+</div>
+</div>
+
+<!-- HUSBAND -->
+
+<div class="panel" id="panel-husband">
+<div class="person-intro">
+<div class="person-avatar" style="background:#EBF2EE;">👨</div>
+<div class="person-details">
+<h2>Mike</h2>
+<p>Personal backpack + share of checked bag. Standard diet. Carries tech & shared family electronics.</p>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-title">Clothing</span><div class="section-rule"></div></div>
+<div class="items-grid">
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Jeans</span><span class="item-qty">2</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Chinos or smart-casual pants</span><span class="item-qty">1</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Athletic/jogger pants (parks or travel)</span><span class="item-qty">1</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">T-shirts</span><span class="item-qty">4</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Long-sleeve shirts or henleys</span><span class="item-qty">3</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Fleece pullover or zip-up</span><span class="item-qty">1</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Packable waterproof rain jacket</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Underwear</span><span class="item-qty">7</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Socks</span><span class="item-qty">7</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Sleepwear</span><span class="item-qty">2</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Travel outfit (wear on plane)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-title">Shoes</span><div class="section-rule"></div></div>
+<div class="items-grid">
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Primary walking/athletic shoes</span><span class="item-qty">1 pr</span><span class="item-bag bp">Wear</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Second pair (water-resistant or casual)</span><span class="item-qty">1 pr</span><span class="item-bag ch">Checked</span></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-title">Personal Toiletries</span><div class="section-rule"></div></div>
+<div class="items-grid">
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Shampoo / 2-in-1 (travel size)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Face wash or bar soap</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Deodorant</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Toothbrush + toothpaste</span><span class="item-qty">1 ea</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Razor / shaving supplies</span><span class="item-qty">—</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Any personal medications</span><span class="item-qty">10-day</span><span class="item-bag bp">Backpack</span></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-title">Accessories</span><div class="section-rule"></div></div>
+<div class="items-grid">
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Sunglasses</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Baseball cap or brimmed hat</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Compact travel umbrella</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Reusable water bottle</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Daypack for parks (if not Karissa's crossbody)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-title">Tech (family electronics lead)</span><div class="section-rule"></div></div>
+<div class="note"><strong>Mike carries</strong> the family's heavier tech items and camera gear so weight is distributed.</div>
+<div class="items-grid">
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Phone + charging cable</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Camera (if bringing) + memory cards</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Camera charging cable / battery</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Multi-port USB charger (EU plug)</span><span class="item-qty">1</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Large power bank (kids' devices)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Earbuds / headphones</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Passport + documents wallet</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item opt" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Selfie stick or compact travel tripod (Eiffel Tower, Tower Bridge, Seine cruise — family shots)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+</div>
+</div>
+</div>
+
+<!-- KID 1 -->
+
+<div class="panel" id="panel-kid1">
+<div class="person-intro">
+<div class="person-avatar" style="background:#F0EBE8;">🧒</div>
+<div class="person-details">
+<h2>Gavin</h2>
+<p>Personal backpack (their carry-on). Clothes in checked bag. Backpack is their personal entertainment + snack zone for flights and train. Standard diet.</p>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-title">Clothing</span><div class="section-rule"></div></div>
+<div class="note"><strong>Strategy:</strong> Layer everything. Hoodie + rain jacket = the combo. Bring one more shirt than you think you need — kids are messier than adults.</div>
+<div class="items-grid">
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Athletic leggings or joggers</span><span class="item-qty">3</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Jeans or casual pants</span><span class="item-qty">2</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">T-shirts</span><span class="item-qty">5</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Long-sleeve shirts</span><span class="item-qty">3</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Hoodie / zip-up sweatshirt</span><span class="item-qty">1</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Packable waterproof rain jacket (bright color)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Underwear</span><span class="item-qty">8</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Socks</span><span class="item-qty">8</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Sleepwear / pajamas</span><span class="item-qty">2</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Travel outfit (comfortable, wear on plane)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-title">Shoes</span><div class="section-rule"></div></div>
+<div class="note"><strong>No new shoes.</strong> These must be broken in before the trip. Blisters on Day 1 of Disneyland = misery.</div>
+<div class="items-grid">
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Primary sneakers (most broken-in pair)</span><span class="item-qty">1 pr</span><span class="item-bag bp">Wear</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Backup sneakers or water-resistant shoes</span><span class="item-qty">1 pr</span><span class="item-bag ch">Checked</span></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-title">Accessories</span><div class="section-rule"></div></div>
+<div class="items-grid">
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Brimmed hat or baseball cap (sun)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Kids' sunglasses</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Reusable water bottle</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Small crossbody or belt bag for parks</span><span class="item-qty">1</span><span class="item-bag ch">Checked</span></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-title">Entertainment & Backpack Essentials</span><div class="section-rule"></div></div>
+<div class="note"><strong>Backpack is their domain.</strong> Let them pack their own entertainment — they'll be more invested in using it. Include one surprise item for the flight home.</div>
+<div class="items-grid">
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Kids' tablet or iPad (loaded with shows + games)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Wired headphones (plane-compatible)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Tablet charging cable</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Small travel activity book / activity pad</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Colored pencils or markers (travel pack)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Card game (Uno, Taco Cat, etc.)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Travel journal + stickers (for the trip)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item opt" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Disney autograph book + Sharpie (character meet & greets — 3 park days)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">1–2 small comfort items / stuffed animal</span><span class="item-qty">—</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Snacks for travel (their favorites)</span><span class="item-qty">—</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Surprise activity (reveal on flight home)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-title">Passport & Docs</span><div class="section-rule"></div></div>
+<div class="items-grid">
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Passport (carried by parent in transit)</span><span class="item-qty">1</span><span class="item-bag bp">Parent bag</span></div>
+</div>
+</div>
+</div>
+
+<!-- KID 2 -->
+
+<div class="panel" id="panel-kid2">
+<div class="person-intro">
+<div class="person-avatar" style="background:#F5EDF2;">🧒</div>
+<div class="person-details">
+<h2>Nina</h2>
+<p>Personal backpack (their carry-on). Clothes in checked bag. Same setup as Gavin — each kid owns their backpack so neither is fighting over entertainment items.</p>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-title">Clothing</span><div class="section-rule"></div></div>
+<div class="items-grid">
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Athletic leggings or joggers</span><span class="item-qty">3</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Jeans or casual pants</span><span class="item-qty">2</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">T-shirts</span><span class="item-qty">5</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Long-sleeve shirts</span><span class="item-qty">3</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Hoodie / zip-up sweatshirt</span><span class="item-qty">1</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Packable waterproof rain jacket (bright color)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Underwear</span><span class="item-qty">8</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Socks</span><span class="item-qty">8</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Sleepwear / pajamas</span><span class="item-qty">2</span><span class="item-bag ch">Checked</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Travel outfit (comfortable, wear on plane)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-title">Shoes</span><div class="section-rule"></div></div>
+<div class="items-grid">
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Primary sneakers (most broken-in pair)</span><span class="item-qty">1 pr</span><span class="item-bag bp">Wear</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Backup sneakers or water-resistant shoes</span><span class="item-qty">1 pr</span><span class="item-bag ch">Checked</span></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-title">Accessories</span><div class="section-rule"></div></div>
+<div class="items-grid">
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Brimmed hat or baseball cap</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Kids' sunglasses</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Reusable water bottle</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Small crossbody or belt bag for parks</span><span class="item-qty">1</span><span class="item-bag ch">Checked</span></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-title">Entertainment & Backpack Essentials</span><div class="section-rule"></div></div>
+<div class="items-grid">
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Kids' tablet or iPad (loaded with shows + games)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Wired headphones (plane-compatible)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Tablet charging cable</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Mad Libs or travel puzzle book</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Colored pencils or markers (travel pack)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Different card game (so they're not duplicates)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Travel journal + stickers</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item opt" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Disney autograph book + Sharpie (character meet & greets — 3 park days)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">1–2 small comfort items</span><span class="item-qty">—</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Snacks for travel</span><span class="item-qty">—</span><span class="item-bag bp">Backpack</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Surprise activity (reveal on flight home)</span><span class="item-qty">1</span><span class="item-bag bp">Backpack</span></div>
+</div>
+</div>
+</div>
+
+<!-- SHARED BAG -->
+
+<div class="panel" id="panel-shared">
+<div class="person-intro">
+<div class="person-avatar" style="background:#EBF2EE;">👨‍👩‍👧‍👦</div>
+<div class="person-details">
+<h2>Shared Small Carry-On</h2>
+<p>The family's communal bag — toiletries everyone uses, first aid, snacks, and the items that don't belong to one person. Accessible during flights. Light enough to grab quickly.</p>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-title">Shared Toiletries</span><div class="section-rule"></div></div>
+<div class="items-grid">
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Body wash / bar soap (shared)</span><span class="item-qty">1</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Kids' shampoo + conditioner</span><span class="item-qty">1 ea</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Kids' toothbrushes + toothpaste</span><span class="item-qty">2+1</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">SPF 50 sunscreen (kids + family)</span><span class="item-qty">2</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Lip balm with SPF</span><span class="item-qty">3–4</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Bug repellent (wipes or small spray)</span><span class="item-qty">1</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Hand sanitizer</span><span class="item-qty">2</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Wet wipes / hand wipes</span><span class="item-qty">1 pack</span><span class="item-bag sc">Small carry</span></div>
+<div class="item opt" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Stain remover pen (Tide To Go)</span><span class="item-qty">1–2</span><span class="item-bag sc">Small carry</span></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-title">First Aid & Wellness</span><div class="section-rule"></div></div>
+<div class="items-grid">
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Children's Tylenol + Ibuprofen</span><span class="item-qty">1 ea</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Adult Tylenol / Advil</span><span class="item-qty">1 ea</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Band-aids (assorted — blister packs essential)</span><span class="item-qty">1 kit</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Blister prevention / moleskin</span><span class="item-qty">1</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Antihistamine (Benadryl or equivalent)</span><span class="item-qty">1</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Antidiarrheal + antacid</span><span class="item-qty">1 ea</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Motion sickness remedy (for kids on Eurostar)</span><span class="item-qty">1</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Thermometer (travel size)</span><span class="item-qty">1</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Small tube of antiseptic / Neosporin</span><span class="item-qty">1</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Kids' melatonin (jet lag help)</span><span class="item-qty">1</span><span class="item-bag sc">Small carry</span></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-title">Tech & Logistics</span><div class="section-rule"></div></div>
+<div class="items-grid">
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">EU plug adapters (type E/F)</span><span class="item-qty">2–3</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">UK plug adapters (type G)</span><span class="item-qty">2–3</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Multi-port USB charger (compact)</span><span class="item-qty">1</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">AirTag / tile in each bag</span><span class="item-qty">4</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Printed hotel confirmation + Eurostar tickets</span><span class="item-qty">1 set</span><span class="item-bag sc">Small carry</span></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-header"><span class="section-title">Snacks & Comfort</span><div class="section-rule"></div></div>
+<div class="note"><strong>GF/DF snacks</strong> for Karissa labeled separately so there's no confusion at 30,000 feet.</div>
+<div class="items-grid">
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Kids' travel snacks (bars, crackers, etc.)</span><span class="item-qty">—</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">GF/DF snacks for Karissa (labeled)</span><span class="item-qty">—</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Reusable zip-loc or snack bags</span><span class="item-qty">4–6</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Neck pillows (kids, for long flight)</span><span class="item-qty">2</span><span class="item-bag sc">Small carry</span></div>
+<div class="item opt" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Kids' sleep eye masks (overnight flight — 9.5 hrs)</span><span class="item-qty">2</span><span class="item-bag sc">Small carry</span></div>
+<div class="item opt" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Compact packable sit mat / picnic blanket (Luxembourg Garden picnic, parade watching, Kew Gardens)</span><span class="item-qty">1</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Small laundry bags (dirty clothes)</span><span class="item-qty">4</span><span class="item-bag sc">Small carry</span></div>
+<div class="item" onclick="toggle(this)"><div class="item-checkbox">✓</div><span class="item-name">Lightweight foldable tote (souvenirs / overflow)</span><span class="item-qty">1</span><span class="item-bag sc">Small carry</span></div>
+</div>
+</div>
+</div>
+
+<script>
+const STORAGE_KEY = 'packingList_paris2026';
+const BAG_LABELS = { bp: 'Backpack', sc: 'Small carry', ch: 'Checked' };
+
+// ── state ────────────────────────────────────────────────
+function getState() {
+  return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"checked":{},"deleted":[],"added":[]}');
+}
+
+function persistState() {
+  const existing = getState();
+  const state = { checked: {}, deleted: existing.deleted, added: [] };
+  document.querySelectorAll('.item[data-id]').forEach(item => {
+    if (item.classList.contains('checked-off'))
+      state.checked[item.dataset.id] = true;
+    if (item.classList.contains('user-added')) {
+      const bagEl = item.querySelector('.item-bag');
+      const bagClass = ['bp','sc','ch'].find(c => bagEl.classList.contains(c)) || 'ch';
+      state.added.push({
+        id: item.dataset.id,
+        sectionIdx: item.closest('.items-grid').dataset.sectionIdx,
+        name: item.querySelector('.item-name').textContent,
+        qty: item.querySelector('.item-qty').textContent,
+        bagClass
+      });
+    }
+  });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+// ── helpers ──────────────────────────────────────────────
+function escapeHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function makeDeleteBtn(item) {
+  const btn = document.createElement('button');
+  btn.className = 'delete-btn';
+  btn.textContent = '×';
+  btn.title = 'Delete item';
+  btn.onclick = (e) => { e.stopPropagation(); startDelete(item, btn); };
+  return btn;
+}
+
+function makeItemEl(id, name, qty, bagClass, isChecked) {
+  const el = document.createElement('div');
+  el.className = 'item user-added';
+  el.dataset.id = id;
+  el.onclick = () => toggle(el);
+  el.innerHTML = `
+    <div class="item-checkbox">✓</div>
+    <span class="item-name">${escapeHtml(name)}</span>
+    <span class="item-qty">${escapeHtml(qty)}</span>
+    <span class="item-bag ${bagClass}">${BAG_LABELS[bagClass] || ''}</span>
+  `;
+  el.appendChild(makeDeleteBtn(el));
+  if (isChecked) el.classList.add('checked-off');
+  return el;
+}
+
+// ── toggle / progress ────────────────────────────────────
+function toggle(el) {
+  // If armed for delete, a tap on the item body disarms it instead of checking
+  if (el.classList.contains('pending-delete')) {
+    el.classList.remove('pending-delete');
+    clearTimeout(el._deleteTimer);
+    const btn = el.querySelector('.delete-btn');
+    if (btn) btn.textContent = '×';
+    return;
+  }
+  el.classList.toggle('checked-off');
+  persistState();
+  updateProgress();
+}
+
+function updateProgress() {
+  const all = document.querySelectorAll('.item');
+  const done = document.querySelectorAll('.item.checked-off');
+  const pct = all.length ? (done.length / all.length * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = done.length + ' / ' + all.length + ' packed';
+}
+
+// ── delete (two-tap friction) ─────────────────────────────
+function startDelete(item, btn) {
+  if (item.classList.contains('pending-delete')) {
+    // Second tap — confirm
+    clearTimeout(item._deleteTimer);
+    const state = getState();
+    if (!item.classList.contains('user-added')) {
+      state.deleted.push(item.dataset.id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+    item.remove();
+    persistState();
+    updateProgress();
+  } else {
+    // First tap — arm it
+    item.classList.add('pending-delete');
+    btn.textContent = 'Delete?';
+    item._deleteTimer = setTimeout(() => {
+      item.classList.remove('pending-delete');
+      btn.textContent = '×';
+    }, 3000);
+  }
+}
+
+// ── add item ─────────────────────────────────────────────
+function showAddForm(btn) {
+  const row = btn.closest('.add-item-row');
+  btn.style.display = 'none';
+  row.querySelector('.add-item-form').style.display = 'flex';
+  row.querySelector('.add-item-input').focus();
+}
+
+function cancelAdd(el) {
+  const row = el.closest('.add-item-row');
+  row.querySelector('.add-item-input').value = '';
+  row.querySelector('.add-item-btn').style.display = '';
+  row.querySelector('.add-item-form').style.display = 'none';
+}
+
+function confirmAdd(el) {
+  const row = el.closest('.add-item-row');
+  const input = row.querySelector('.add-item-input');
+  const name = input.value.trim();
+  if (!name) { input.focus(); return; }
+  const bagClass = row.querySelector('.add-item-bag').value;
+  const id = 'user-' + Date.now();
+  const grid = row.closest('.section').querySelector('.items-grid');
+  grid.appendChild(makeItemEl(id, name, '—', bagClass, false));
+  input.value = '';
+  row.querySelector('.add-item-btn').style.display = '';
+  row.querySelector('.add-item-form').style.display = 'none';
+  persistState();
+  updateProgress();
+}
+
+// ── tabs ─────────────────────────────────────────────────
+function switchTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── reset ─────────────────────────────────────────────────
+function resetAll() {
+  document.querySelectorAll('.item').forEach(i => i.classList.remove('checked-off'));
+  localStorage.removeItem(STORAGE_KEY);
+  updateProgress();
+}
+
+// ── init ─────────────────────────────────────────────────
+function init() {
+  // Assign stable IDs + delete buttons to all original items
+  document.querySelectorAll('.item').forEach((item, i) => {
+    item.dataset.id = 'orig-' + i;
+    item.appendChild(makeDeleteBtn(item));
+  });
+
+  // Index each grid and inject an "Add item" row after it
+  document.querySelectorAll('.items-grid').forEach((grid, i) => {
+    grid.dataset.sectionIdx = i;
+    const row = document.createElement('div');
+    row.className = 'add-item-row';
+    row.innerHTML = `
+      <button class="add-item-btn" onclick="showAddForm(this)">+ Add item</button>
+      <div class="add-item-form">
+        <input class="add-item-input" type="text" placeholder="Item name…"
+          onkeydown="if(event.key==='Enter')confirmAdd(this)">
+        <select class="add-item-bag">
+          <option value="bp">🎒 Backpack</option>
+          <option value="sc">👜 Small carry</option>
+          <option value="ch" selected>🧳 Checked</option>
+        </select>
+        <button class="add-item-confirm" onclick="confirmAdd(this)">Add</button>
+        <button class="add-item-cancel" onclick="cancelAdd(this)">Cancel</button>
+      </div>`;
+    grid.after(row);
+  });
+
+  // Restore saved state
+  const state = getState();
+
+  // Remove deleted original items
+  state.deleted.forEach(id => {
+    const el = document.querySelector(`[data-id="${id}"]`);
+    if (el) el.remove();
+  });
+
+  // Apply checked state
+  Object.keys(state.checked).forEach(id => {
+    const el = document.querySelector(`[data-id="${id}"]`);
+    if (el) el.classList.add('checked-off');
+  });
+
+  // Re-inject user-added items
+  state.added.forEach(a => {
+    const grid = document.querySelector(`.items-grid[data-section-idx="${a.sectionIdx}"]`);
+    if (grid) grid.appendChild(makeItemEl(a.id, a.name, a.qty, a.bagClass, !!state.checked[a.id]));
+  });
+
+  updateProgress();
+}
+
+init();
+</script>
+
+</body>
+</html>
